@@ -17,8 +17,17 @@ jobs:
         working-directory: desktop
         shell: cmd
         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name HinWorld-Manager --paths ..\server --paths ..\bot --hidden-import bot --hidden-import requests --add-data "..\server\static;static" --hidden-import app --hidden-import config --hidden-import content --collect-data tzdata hin_manager.py
+      - name: Клиент для Windows
+        working-directory: desktop
+        shell: cmd
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name HinWorld --hidden-import requests hin_desktop.py
       - uses: actions/upload-artifact@v4
         with: { name: HinWorld-Manager, path: desktop/dist/HinWorld-Manager.exe }
+      - uses: actions/upload-artifact@v4
+        with: { name: HinWorld-exe, path: desktop/dist/HinWorld.exe }
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
-        with: { files: desktop/dist/HinWorld-Manager.exe }
+        with:
+          files: |
+            desktop/dist/HinWorld-Manager.exe
+            desktop/dist/HinWorld.exe
