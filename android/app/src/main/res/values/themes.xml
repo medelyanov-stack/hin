@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Hin" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#B3261E</item>
+        <item name="colorPrimaryDark">#8F1D17</item>
+        <item name="colorAccent">#B3261E</item>
+    </style>
+</resources>

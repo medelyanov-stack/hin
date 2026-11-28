@@ -1,0 +1,39 @@
+# Сервер школы с автоматическим HTTPS. Нужен свой домен, направленный на IP машины.
+#   1. cp .env.example .env  и заполните
+#   2. docker compose up -d
+services:
+  server:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - hin-data:/data
+    expose:
+      - "8080"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      HIN_DOMAIN: ${HIN_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - server
+  bot:
+    build: .
+    restart: unless-stopped
+    profiles: ["bot"]
+    working_dir: /app
+    command: ["python", "bot.py"]
+    env_file: .env
+    environment:
+      HIN_SERVER: http://server:8080
+    volumes:
+      - ./bot/bot.py:/app/bot.py:ro
+volumes:
+  hin-data:
+  caddy-data:

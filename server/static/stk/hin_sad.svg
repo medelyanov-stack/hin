@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="56" fill="#d6ecff"/>
+<path d="M18 40 C6 56 10 84 26 88 C34 74 34 54 30 36Z" fill="#222"/><path d="M102 40 C114 56 110 84 94 88 C86 74 86 54 90 36Z" fill="#222"/>
+<ellipse cx="60" cy="66" rx="38" ry="40" fill="#fff"/>
+<path d="M60 26 C44 28 34 40 34 54 C42 50 52 46 56 40 L60 28Z" fill="#222"/><path d="M60 26 C76 28 86 40 86 54 C78 50 68 46 64 40 L60 28Z" fill="#222"/>
+<path d="M56 34 H64 L66 62 H54Z" fill="#fff"/><circle cx="46" cy="58" r="6" fill="#1b1b1b"/><circle cx="48" cy="56" r="2" fill="#fff"/><circle cx="74" cy="58" r="6" fill="#1b1b1b"/><circle cx="76" cy="56" r="2" fill="#fff"/>
+<ellipse cx="60" cy="74" rx="6" ry="4.6" fill="#1b1b1b"/><path d="M50 88 q10-8 20 0" stroke="#1b1b1b" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="74" rx="5" ry="3.4" fill="#f8a5b8" opacity=".75"/><ellipse cx="82" cy="74" rx="5" ry="3.4" fill="#f8a5b8" opacity=".75"/><path d="M44 68 q-2 8 0 14 q4-6 0-14z M76 68 q2 8 0 14 q-4-6 0-14z" fill="#5aa9ff"/></svg>

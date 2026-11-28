@@ -1,0 +1,7 @@
+**/__pycache__
+**/*.pyc
+server/data
+android
+desktop
+.github
+tests

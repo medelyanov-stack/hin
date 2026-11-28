@@ -1,0 +1,33 @@
+name: Сборка приложения Android
+# Actions > "Сборка приложения Android" > Run workflow. Адрес сервера можно не указывать:
+# тогда приложение спросит его при первом запуске.
+on:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Адрес сервера (https://...), по желанию"
+        required: false
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+      - name: Сборка
+        env:
+          URL: ${{ github.event.inputs.server_url || vars.HIN_SERVER_URL }}
+        run: gradle -p android assembleDebug -PserverUrl="$URL"
+      - run: mkdir out && cp android/app/build/outputs/apk/debug/app-debug.apk out/HinWorld.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: HinWorld-apk, path: out/HinWorld.apk }
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with: { files: out/HinWorld.apk }

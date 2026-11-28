@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+server/data/
+# данные и секреты, создаваемые при запуске (run.py по умолчанию кладёт базу и secret.key сюда)
+/data/
+/out/
+/logs/
+.env
+run-state.json
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+dist/
+build/
+.DS_Store

@@ -1,0 +1,18 @@
+# Render.com: New > Blueprint. Диск платный (от 1 ГБ), без него данные пропадают при перезапуске.
+services:
+  - type: web
+    name: hin-world
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: hin-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: HIN_SECRET
+        generateValue: true
+      - key: HIN_ADMIN_LOGIN
+        value: admin
+      - key: HIN_ADMIN_PASSWORD
+        sync: false
