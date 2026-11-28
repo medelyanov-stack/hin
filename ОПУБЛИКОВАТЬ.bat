@@ -2,23 +2,21 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 
-rem Публикация проекта на GitHub. Нужен аккаунт на github.com (создать 1 минута, бесплатно).
-rem Этот файл сам добавит адрес репозитория и отправит код. Останется только войти в GitHub.
-
 set "GIT=C:\Users\Ambuh\AppData\Local\MinGit\cmd\git.exe"
 
 if not exist "%GIT%" (
-    echo Git не найден по пути %GIT%
+    echo Git not found: %GIT%
     pause
     exit /b 1
 )
 
 echo.
-echo Шаг 1 из 2: на github.com нажмите "New repository", имя hin-world,
-echo             и НЕ ставьте галочку "Add README" (он уже есть в проекте).
-echo             Потом вернитесь сюда.
+echo Шаг 1 из 2. На сайте github.com нажмите New repository.
+echo Имя репозитория: hin-world
+echo НЕ ставьте галочку Add README - он уже есть в проекте.
+echo Потом вернитесь в это окно.
 echo.
-set /p USERNAME=Ваш логин на GitHub (например ivan123): 
+set /p USERNAME=Ваш логин на GitHub:
 
 if "%USERNAME%"=="" (
     echo Логин не введён.
@@ -26,19 +24,21 @@ if "%USERNAME%"=="" (
     exit /b 1
 )
 
-"%GIT%" remote remove origin 2>nul
+"%GIT%" remote remove origin >nul 2>nul
 "%GIT%" remote add origin https://github.com/%USERNAME%/hin-world.git
 
 echo.
-echo Шаг 2 из 2: отправляю код. Git попросит войти в GitHub (браузер откроется сам,
-echo          либо введите имя и пароль/токен). Нажмите любую клавишу...
-pause >nul
+echo Шаг 2 из 2. Отправляю код на GitHub.
+echo Откроется окно входа в GitHub - войдите в свой аккаунт.
+echo Если вместо браузера попросят пароль, введите токен Personal access token.
+echo.
+pause
 
 "%GIT%" push -u origin main
 if errorlevel 1 (
     echo.
     echo Не удалось отправить. Проверьте логин и что репозиторий создан.
-    echo Если Git просит пароль - используйте токен: github.com - Settings - Developer settings -
-    echo   Personal access tokens - Tokens (classic) - Generate new token.
+    echo Токен: github.com - Settings - Developer settings - Personal access tokens.
 )
+echo.
 pause
