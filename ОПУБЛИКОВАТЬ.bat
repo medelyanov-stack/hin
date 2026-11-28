@@ -1,5 +1,4 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
 
 set "GIT=C:\Users\Ambuh\AppData\Local\MinGit\cmd\git.exe"
@@ -11,15 +10,15 @@ if not exist "%GIT%" (
 )
 
 echo.
-echo Шаг 1 из 2. На сайте github.com нажмите New repository.
-echo Имя репозитория: hin-world
-echo НЕ ставьте галочку Add README - он уже есть в проекте.
-echo Потом вернитесь в это окно.
+echo Shag 1 iz 2. Na saite github.com nazhmite New repository.
+echo Imya repository: hin-world
+echo NE stavte galochku Add README - on uzhe est v proekte.
+echo Potom vernites v eto okno.
 echo.
-set /p USERNAME=Ваш логин на GitHub:
+set /p USERNAME=Vash login na GitHub:
 
 if "%USERNAME%"=="" (
-    echo Логин не введён.
+    echo Login ne vveden.
     pause
     exit /b 1
 )
@@ -28,17 +27,17 @@ if "%USERNAME%"=="" (
 "%GIT%" remote add origin https://github.com/%USERNAME%/hin-world.git
 
 echo.
-echo Шаг 2 из 2. Отправляю код на GitHub.
-echo Откроется окно входа в GitHub - войдите в свой аккаунт.
-echo Если вместо браузера попросят пароль, введите токен Personal access token.
+echo Shag 2 iz 2. Otpravlyayu kod na GitHub.
+echo Otkroetsya okno vhoda v GitHub - voydite v svoi akkaunt.
+echo Esli vmesto brauzera poprosyat parol, vvedite token Personal access token.
 echo.
 pause
 
 "%GIT%" push -u origin main
 if errorlevel 1 (
     echo.
-    echo Не удалось отправить. Проверьте логин и что репозиторий создан.
-    echo Токен: github.com - Settings - Developer settings - Personal access tokens.
+    echo Ne udalos otpravit. Proverte login i chto repository sozdan.
+    echo Token: github.com - Settings - Developer settings - Personal access tokens.
 )
 echo.
 pause
